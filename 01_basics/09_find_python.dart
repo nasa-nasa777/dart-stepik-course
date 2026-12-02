@@ -1,0 +1,24 @@
+import 'dart:io';
+
+List<String> lines() {
+  var r = <String>[];
+  while (true) {
+    var l = stdin.readLineSync();
+    if (l == null) break;
+    r.add(l);
+  }
+  return r;
+}
+
+List<String> toks() =>
+    lines().join(' ').split(RegExp(r'\s+')).where((x) => x.isNotEmpty).toList();
+
+void main() {
+  var L = lines();
+  var n = int.parse(L[0].trim());
+  var found = false;
+  for (var i = 1; i <= n && i < L.length; i++) {
+    if (L[i].contains('python') || L[i].contains('Python')) found = true;
+  }
+  print(found ? 'Yes' : 'No');
+}
